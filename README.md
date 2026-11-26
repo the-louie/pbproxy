@@ -16,6 +16,7 @@ are set (avoids the `HOSTNAME` collision with the shell/system variable).
 | `PB_HOSTUSER` | — | Basic auth username |
 | `PB_HOSTPASS` | — | Basic auth password |
 | `PB_LOCALPORT` | 9922 | Local port to listen on |
+| `PB_LOCALADDR` | 127.0.0.1 | Local bind address (NGINX fronts it; keep on loopback) |
 | `PB_REQ_TIMEOUT_MS` | 20000 | Upstream request timeout |
 | `PB_MAX_RETRIES` | 5 | Transient failures before a URL is parked as `FAILED` |
 | `PB_DEBUG` | — | Verbose logging when set |

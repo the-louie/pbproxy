@@ -44,6 +44,7 @@ const hostname = env('HOSTNAME')
 const hostport = env('HOSTPORT') || 443
 const hostpath = env('HOSTPATH') || '/'
 const localport = env('LOCALPORT') || 9922
+const localaddr = env('LOCALADDR') || '127.0.0.1' // NGINX fronts this; don't expose on all interfaces
 const DBG = env('DEBUG')
 
 if (hostname === undefined) {
@@ -343,8 +344,8 @@ async function main() {
   await ensureSchema()
   console.log(chalk.blueBright('Created / verified db'))
 
-  server.listen(localport)
-  console.info(chalk.green(`Server listening on port ${localport}`))
+  server.listen(localport, localaddr)
+  console.info(chalk.green(`Server listening on ${localaddr}:${localport}`))
   console.info(chalk.gray(`Host target: https://${hostuser}:<hidden>@${hostname}:${hostport}${hostpath}`))
 
   console.log(chalk.green('Starting cronHandler'))
